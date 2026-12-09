@@ -1,7 +1,7 @@
 version: "v0.4"
 project:
   name: "The exact Steiner triple system codegree threshold and stability of the Lee obstruction"
-  description: "Lean formalization of the exact minimum pair-codegree threshold for a spanning Steiner triple system and the quantitative stability of the Lee obstruction on the complete skeleton."
+  description: "Lean formalization of three complete-skeleton results of Paper C, each for every sufficiently large order n with n mod 6 in {1, 3} (an unspecified threshold N, existentially quantified). (1) Exact threshold: on the complete graph K_n, every three-uniform hypergraph with minimum pair codegree at least floor(3n/4) - 1 has a Steiner triple system, and some hypergraph with minimum pair codegree at least floor(3n/4) - 2 has none. (2) Face stability: if a Steiner-triple-system-free hypergraph has at most M missing completions per pair with 200 M <= 51 n, then some system-free hypergraph of minimum codegree at least floor(3n/4) - 2 is within symmetric-difference distance C(n,2)(4M+2-n)/3 + (4M-n)C(n-1,2) (natural-number truncated subtraction and division). (3) Maximal obstructions (version 2): under the same hypotheses, if the hypergraph is moreover inclusion-maximal among system-free hypergraphs on the same vertex set, then it is exactly the full Lee support of a four-coloring c with all class sizes at most M and Lee charge two on the complete edge set: its faces are exactly the triples whose colors in F_2^2 have nonzero sum."
   authors: ["Juan Pablo Traverso Gianini"]
   responsible_maintainers: ["Juan Pablo Traverso Gianini"]
   license: "Apache-2.0"
@@ -13,7 +13,7 @@ sources:
     authors: ["Juan Pablo Traverso Gianini"]
     id: "doi:10.5281/zenodo.24788612"
     type: "preprint"
-    location: "Preprint 1.0, Theorems 1.1 and 1.2"
+    location: "Preprint 1.0, Theorems 1.1 and 1.2 and Corollary 1.3"
     relationship: "formalizes"
     license: "CC-BY-4.0"
     author_endorsement: "participated"
@@ -34,7 +34,7 @@ related_formalizations:
     relationship: "builds-on"
     note: "Paper A provides the integral existence criterion and the lattice character used in Paper C."
 status:
-  scope: "The exact complete-skeleton threshold and face-edit stability of Paper C."
+  scope: "The exact complete-skeleton threshold, face-edit stability and the maximal-obstruction corollary of Paper C (Theorems 1.1, 1.2 and Corollary 1.3)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -61,5 +61,9 @@ alignment:
       status: "proved"
     - source: "Paper C, Theorem 1.2"
       lean: "DLP.PaperC.Palomar.paperC_complete_sts_face_stability"
+      module: "RigiditySolution"
+      status: "proved"
+    - source: "Paper C, Corollary 1.3"
+      lean: "DLP.PaperC.Palomar.paperC_complete_sts_maximal_obstruction"
       module: "RigiditySolution"
       status: "proved"

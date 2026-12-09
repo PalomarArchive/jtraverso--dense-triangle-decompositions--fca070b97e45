@@ -3,7 +3,8 @@
   "solution_module": "RigiditySolution",
   "theorem_names": [
     "DLP.PaperC.Palomar.paperC_exact_sts_codegree_threshold",
-    "DLP.PaperC.Palomar.paperC_complete_sts_face_stability"
+    "DLP.PaperC.Palomar.paperC_complete_sts_face_stability",
+    "DLP.PaperC.Palomar.paperC_complete_sts_maximal_obstruction"
   ],
   "permitted_axioms": [
     "propext",

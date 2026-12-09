@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Juan Pablo Traverso Gianini. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Juan Pablo Traverso Gianini
+-/
 module
 
 public import Mathlib
@@ -10,7 +15,9 @@ public import Mathlib
 At every sufficiently large admissible order, the first theorem gives
 the minimum pair codegree forcing a spanning Steiner triple system.
 The second bounds the number of face edits to an extremal Lee obstruction
-on the same vertex set.
+on the same vertex set. The third shows that an inclusion-maximal
+system-free hypergraph in the stability range is the full Lee support of
+a four-coloring.
 -/
 
 open Finset
@@ -103,8 +110,43 @@ def CompleteCodegreeAtLeast {V : Type} [Fintype V] [DecidableEq V]
   ∀ u v, u ≠ v → k ≤ (C.link u v).card
 end DLP.PaperC
 
+namespace DLP.PaperC
+
+/-- The four Lee colors, the elements of `𝔽₂²`. -/
+abbrev LeeColor := ZMod 2 × ZMod 2
+
+end DLP.PaperC
+
+namespace DLP.PaperC.SlackTransfer.LeeFamily
+open DLP Finset TypedTriangle
+open scoped Classical BigOperators
+noncomputable section
+
+/-- The color of class `i`: class `0` is the zero color. -/
+def color (i : Fin 4) : LeeColor := ![0, (1, 0), (0, 1), (1, 1)] i
+
+/-- The Lee weight of an edge with endpoint colors `a` and `b`. -/
+def leeWeight (a b : LeeColor) : ZMod 4 :=
+  if a = 0 then
+    if b = 0 then 2 else -1
+  else if b = 0 then -1
+  else if a = b then 0 else 2
+
+theorem leeWeight_symm (a b : LeeColor) : leeWeight a b = leeWeight b a := by
+  revert a b
+  decide
+
+variable {V : Type*} [Fintype V]
+
+/-- The Lee weight of an edge under the coloring `c`. -/
+def leeEdgeWeight (c : V → LeeColor) : Sym2 V → ZMod 4 :=
+  Sym2.lift ⟨fun x y => leeWeight (c x) (c y), fun x y => leeWeight_symm (c x) (c y)⟩
+
+end
+end DLP.PaperC.SlackTransfer.LeeFamily
+
 namespace DLP.PaperC.Palomar
-open Finset SimpleGraph TypedTriangle
+open Finset SimpleGraph TypedTriangle SlackTransfer.LeeFamily
 open scoped Classical symmDiff
 
 theorem paperC_exact_sts_codegree_threshold :
@@ -127,6 +169,25 @@ theorem paperC_complete_sts_face_stability :
         (¬ ∃ Q, IsDecomposition (TypedEncoding.host H) (TypedEncoding.types H)
           (edges (TypedEncoding.host H)) Q) ∧
         (C.faces ∆ H.faces).card ≤ n.choose 2 * (4*M+2-n)/3 + (4*M-n)*(n-1).choose 2 := by
+  sorry
+
+/-- On the complete skeleton, an inclusion-maximal system-free hypergraph
+in the stability range is the full Lee support of a four-coloring with
+class sizes at most `M` and Lee charge two on the complete edge set. -/
+theorem paperC_complete_sts_maximal_obstruction :
+    ∃ N : ℕ, ∀ (n : ℕ) (C : Complex (Fin n)) (M : ℕ),
+      N ≤ n → C.graph = ⊤ → (n % 6 = 1 ∨ n % 6 = 3) →
+      200 * M ≤ 51 * n →
+      (∀ u v, u ≠ v → (C.missing u v).card ≤ M) →
+      (¬ ∃ Q, IsDecomposition (TypedEncoding.host C) (TypedEncoding.types C)
+        (edges (TypedEncoding.host C)) Q) →
+      (∀ H : Complex (Fin n), H.graph = ⊤ → C.faces ⊆ H.faces →
+        (¬ ∃ Q, IsDecomposition (TypedEncoding.host H) (TypedEncoding.types H)
+          (edges (TypedEncoding.host H)) Q) → H.faces ⊆ C.faces) →
+      ∃ c : Fin n → Fin 4,
+        (∀ i, Fintype.card {v : Fin n // c v = i} ≤ M) ∧
+        (∑ e ∈ C.graph.edgeFinset, leeEdgeWeight (color ∘ c) e) = 2 ∧
+        ∀ T : Finset (Fin n), T ∈ C.faces ↔ T.card = 3 ∧ (∑ v ∈ T, color (c v)) ≠ 0 := by
   sorry
 
 end DLP.PaperC.Palomar
