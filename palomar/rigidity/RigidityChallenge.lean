@@ -14,8 +14,10 @@ public import Mathlib
 
 At every sufficiently large admissible order, the first theorem gives
 the minimum pair codegree forcing a spanning Steiner triple system.
-The second bounds the number of face edits to an extremal Lee obstruction
-on the same vertex set. The third shows that an inclusion-maximal
+The second bounds the number of face edits to some extremal
+system-free hypergraph, of minimum pair codegree at least
+`⌊3n/4⌋ - 2`, on the same vertex set; it does not assert that this
+hypergraph is a Lee support. The third shows that an inclusion-maximal
 system-free hypergraph in the stability range is the full Lee support of
 a four-coloring.
 -/
